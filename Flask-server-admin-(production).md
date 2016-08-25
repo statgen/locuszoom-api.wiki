@@ -1,4 +1,4 @@
-## Running the Play server (production)
+## Running the flask server (production)
 
 **WARNING:** The production server should not be restarted often, and we should all agree to do so. This could happen when: 
 
@@ -7,25 +7,23 @@
 
 If you are going to restart the production server, you should ask first on Slack in #portaldev by notifying @everyone, and then only do so if there are no objections. 
 
-### Starting the Play server
+### Starting the server
 
-Clean, compile, and generate the start script:
+Run: 
 
 ```
-cd /home/portaldev/api_public_prod/portaldev
-./run_activator.sh
+cd /home/portaldev/api_flask/
+./run_gunicorn_prod.sh
 ```
 
-Once that has finished, you can start the production server by: 
-
-`./run_api_public_prod.sh`
-
-### Stopping the Play server
+### Stopping the server
 
 Find the running process and kill it.
 
 ```
-pgrep -f "java.*api_public_prod.*" -a
+# Find the process
+ps uxf
+
 # look at the command line to verify it's the api_internal_dev server
 # first number is PID, do kill <pid> to terminate it
 ```
