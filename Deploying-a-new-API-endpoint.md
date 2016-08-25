@@ -6,7 +6,7 @@ New features should be created on their own branches, and pull requests or merge
 
 `1.` First, clone the repository if you haven't already: 
 
-`git clone https://github.com/statgen/T2DPortal.git`
+`git clone git@github.com:statgen/lz_data_api.git`
 
 You should do this in your own home directory, *not* within /home/portaldev/api_flask/. 
 
