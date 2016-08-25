@@ -13,7 +13,12 @@ Run:
 
 ```
 cd /home/portaldev/api_flask/
-./run_gunicorn_prod.sh
+
+# Activate environment with packages
+source activate ./cenv
+
+# Run the server
+./run_gunicorn_dev.sh
 ```
 
 ### Stopping the server
