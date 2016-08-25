@@ -1,4 +1,4 @@
-This wiki contains information for the T2D portal backend. 
+This wiki contains information for the LocusZoom API server. 
 
 If you are a consumer of the API, you will want to look at: 
 
