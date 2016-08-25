@@ -6,7 +6,7 @@ To create a new conda environment for running the server:
 conda create -p ./cenv python
 ```
 
-Then activate it: 
+Then activate it (you must be using bash shell): 
 
 ```
 source activate ./cenv
