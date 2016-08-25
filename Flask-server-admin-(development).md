@@ -8,6 +8,11 @@ Clean, compile, and generate the start script:
 
 ```
 cd /home/portaldev/api_flask/
+
+# Activate environment with packages
+source activate ./cenv
+
+# Run the server
 ./run_gunicorn_dev.sh
 ```
 
