@@ -18,7 +18,7 @@ cd /home/portaldev/api_flask/
 source activate ./cenv
 
 # Run the server
-./run_gunicorn_dev.sh
+./run_gunicorn_prod.sh
 ```
 
 ### Stopping the server
