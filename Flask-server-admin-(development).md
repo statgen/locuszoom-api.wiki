@@ -2,7 +2,7 @@
 
 Before restarting the server, send a message to @everyone on the #portaldev Slack channel to let us know the server will be restarted. 
 
-### Starting the Play server
+### Starting the server
 
 Clean, compile, and generate the start script:
 
@@ -13,7 +13,7 @@ cd /home/portaldev/api_flask/
 
 That script starts the server on a different port than the production server (58080) and redirects logs to a different log file as well. 
 
-### Stopping the Play server
+### Stopping the server
 
 Find the running process and kill it.
 
