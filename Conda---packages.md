@@ -15,3 +15,5 @@ And now install packages:
 ```
 pip install -I -r requirements.txt
 ```
+
+Finally, run the server while the env is still activated (`run_gunicorn_prod.sh` or `run_gunicorn_dev.sh`). 
