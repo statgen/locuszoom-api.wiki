@@ -11,6 +11,7 @@ If you wish to develop new endpoints for the API, you want:
 For administering the database or REST servers, see: 
 
 * [[Postgres admin]]
+* [[Conda and packages]]
 * [[Flask server admin (production)]]
 * [[Flask server admin (development)]]
 
