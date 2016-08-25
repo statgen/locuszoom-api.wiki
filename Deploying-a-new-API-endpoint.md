@@ -1,17 +1,6 @@
 ## Branches
 
-There should always be at least 2 branches in the repository: 
-
-* master 
-* dev
-
-The master branch represents production ready code and shouldn't be committed to directly or merged with any other branches (until the dev branch reaches maturity.) 
-
-The dev branch contains all commits made since the last stable production release. 
-
-New features should be created on their own branches, and pull requests or merges should be submitted to the dev branch, **not master**. 
-
-Once we've done some testing with the dev branch changes, we can fast forward master up to the head of the dev branch. 
+New features should be created on their own branches, and pull requests or merges should be submitted master. 
 
 ## Typical workflow
 
@@ -19,10 +8,7 @@ Once we've done some testing with the dev branch changes, we can fast forward ma
 
 `git clone https://github.com/statgen/T2DPortal.git`
 
-You should do this in your own home directory, *not* within /home/portaldev. 
-Then, set dev as your current branch:
-
-`git checkout dev`
+You should do this in your own home directory, *not* within /home/portaldev/api_flask/. 
 
 `2.` Create a new feature branch **off the dev branch**. For example, let's say our new feature branch is called "`recombination_rates`": 
 
@@ -30,9 +16,7 @@ Then, set dev as your current branch:
 
 `3.` Try starting up the server and test to make sure it is accepting requests. To do this, I would recommend: 
 
-* Run the `portaldev/run_activator.sh` script from your checked out repository directory. 
-
-* Copy the script `portaldev/run_api_internal_dev.sh` to a new script, perhaps `run_my_api.sh`, and then change the -Dhttp.port parameter to something random > 1024 (but not 9000 or 58080.) Then, run it. 
+* Run the `run_quick.py` script from your checked out repository directory. This starts the flask server in debug mode on port 7700. If something is already bound on that port, you could copy the script and modify the port number. 
 
 * Now try asking your server for requests. This is easy with both `curl`, and from within python using the `requests` package. 
 
@@ -78,23 +62,7 @@ If you need to make documentation changes, change `docs/API.docx`.
 
 `git push --set-upstream origin recombination_rates`
 
-`5.` Submit a pull request to merge `recombination_rates` into `dev`. 
-
-`6.` Once your feature branch (like `recombination_rates`) has been merged into `dev`, you should pull these changes to the development server: 
-
-```
-cd /home/portaldev/api_internal_dev/
-git pull
-git checkout dev
-```
-
-If your changes cannot be picked up automatically by the server (just changing class/source files) and you need to restart the server completely, send a message to @everyone on the #portaldev slack channel to let us know the server will be restarted. Then, you'll need to find the server and kill it:
-
-```
-pgrep -f "java.*api_internal_dev.*" -a
-# look at the command line to verify it's the api_internal_dev server
-# first number is PID, do sudo kill <pid> to terminate it
-```
+`5.` Submit a pull request to merge `recombination_rates` into `master`. 
 
 ## Database changes
 
@@ -103,7 +71,7 @@ The production and development servers run off different databases (though the s
 1. postgresql://localhost:5432/api_internal_dev
 2. postgresql://localhost:5432/api_public_prod
 
-If you need to make changes to the database through the course of development, you should only modify the `api_internal_dev` database, and **NOT** the `api_public_prod` database. If the production database gets messed up, anyone pulling from our API will have problems. 
+If you need to make changes to the database through the course of development, you should *probably* only modify the `api_internal_dev` database, and **NOT** the `api_public_prod` database. If the production database gets messed up, anyone pulling from our API will have problems. 
 
 Make sure that if you are adding changes to the dev database, that you commit your DB loading scripts and data formatting scripts as well. This ensures we can re-create the dev database at any time if need be. 
 
