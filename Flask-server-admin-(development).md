@@ -1,4 +1,4 @@
-## Running the Play server (development)
+## Running the flask server (development)
 
 Before restarting the server, send a message to @everyone on the #portaldev Slack channel to let us know the server will be restarted. 
 
@@ -7,13 +7,9 @@ Before restarting the server, send a message to @everyone on the #portaldev Slac
 Clean, compile, and generate the start script:
 
 ```
-cd /home/portaldev/api_internal_dev/portaldev
-./run_activator.sh
+cd /home/portaldev/api_flask/
+./run_gunicorn_dev.sh
 ```
-
-Once that has finished, you can start the development server by: 
-
-`./run_api_internal_dev.sh`
 
 That script starts the server on a different port than the production server (58080) and redirects logs to a different log file as well. 
 
@@ -22,14 +18,16 @@ That script starts the server on a different port than the production server (58
 Find the running process and kill it.
 
 ```
-pgrep -f "java.*api_internal_dev.*" -a
-# look at the command line to verify it's the api_internal_dev server
-# first number is PID, do kill <pid> to terminate it
+# First run this: 
+ps uxf 
+
+# Look for "/bin/bash ./run_gunicorn_dev.sh"
+# Then kill that PID
 ```
 
 ## Permissions
 
-In theory, the /home/portaldev/api_internal_dev/ directory has setgid and default ACLs set such that: 
+In theory, the /home/portaldev/api_flask/ directory has setgid and default ACLs set such that: 
 
 * Directories and files are always created with www-portaldev group
 * Directories are always rwx for group www-portaldev
