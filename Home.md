@@ -11,8 +11,8 @@ If you wish to develop new endpoints for the API, you want:
 For administering the database or REST servers, see: 
 
 * [[Postgres admin]]
-* [[Scala Play server admin (production)]]
-* [[Scala Play server admin (development)]]
+* [[Flask server admin (production)]]
+* [[Flask server admin (development)]]
 
 For building the documentation: 
 
