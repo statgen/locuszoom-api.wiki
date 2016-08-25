@@ -21,16 +21,16 @@ cd /home/portaldev/api_flask/
 Find the running process and kill it.
 
 ```
-# Find the process
-ps uxf
+# First run this: 
+ps uxf 
 
-# look at the command line to verify it's the api_internal_dev server
-# first number is PID, do kill <pid> to terminate it
+# Look for "/bin/bash ./run_gunicorn_prod.sh"
+# Then kill that PID
 ```
 
 ## Permissions
 
-In theory, the /home/portaldev/api_public_prod/ directory has setgid and default ACLs set such that: 
+In theory, the /home/portaldev/api_flask/ directory has setgid and default ACLs set such that: 
 
 * Directories and files are always created with www-portaldev group
 * Directories are always rwx for group www-portaldev
