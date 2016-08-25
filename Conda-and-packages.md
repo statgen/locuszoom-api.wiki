@@ -1,4 +1,4 @@
-These commands require that conda is installed. You can get conda by either installing [Anaconda](https://www.continuum.io/downloads#linux), or [Miniconda](http://conda.pydata.org/miniconda.html), either one. 
+These commands require that conda is installed. You can get conda by either installing [Anaconda](https://www.continuum.io/downloads#linux), or [Miniconda](http://conda.pydata.org/miniconda.html). 
 
 To create a new conda environment for running the server: 
 
