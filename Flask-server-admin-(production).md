@@ -1,11 +1,6 @@
 ## Running the flask server (production)
 
-**WARNING:** The production server should not be restarted often, and we should all agree to do so. This could happen when: 
-
-* The dev branch has reached maturity, and we want to make that code live for the rest of the world consuming the API
-* The production server has crashed or is not functioning properly 
-
-If you are going to restart the production server, you should ask first on Slack in #portaldev by notifying @everyone, and then only do so if there are no objections. 
+**WARNING:** The production server should not be restarted often. This server is used by the type2diabetesgenetics.org portal. 
 
 ### Starting the server
 
