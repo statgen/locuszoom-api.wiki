@@ -4,7 +4,7 @@ Before restarting the server, send a message to @everyone on the #portaldev Slac
 
 ### Starting the server
 
-Clean, compile, and generate the start script:
+Run the following: 
 
 ```
 cd /home/portaldev/api_flask/
@@ -16,7 +16,7 @@ source activate ./cenv
 ./run_gunicorn_dev.sh
 ```
 
-That script starts the server on a different port than the production server (58080) and redirects logs to a different log file as well. 
+That script starts the server on a different port than the production server (7600) and redirects logs to a different log file as well. 
 
 ### Stopping the server
 
