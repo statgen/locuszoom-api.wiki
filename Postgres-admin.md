@@ -51,4 +51,4 @@ sudo -u postgres psql -d api_internal_dev -f db/create_sp.sql
 
 ## Original data storage
 
-Original files used to load data into DB should be stored at `portaldev.sph.umich.edu:/home/portaldev/portal_rawdata`.
+Original files used to load data into DB should be stored at `portaldev.sph.umich.edu:/data/portal_datasets/`.
