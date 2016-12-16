@@ -1,5 +1,7 @@
 **This step is optional if caching is not required.**
 
+Currently caching is only used for the LD endpoint. If redis is not online, the endpoint will just calculate LD from scratch instead of trying to retrieve it from the cache (but will be a little slower.) 
+
 ## Download redis
 
 https://redis.io/download
