@@ -6,9 +6,9 @@ New features should be created on their own branches, and pull requests or merge
 
 `1.` First, clone the repository if you haven't already: 
 
-`git clone git@github.com:statgen/lz_data_api.git`
+`git clone git@github.com:statgen/locuszoom-api.git`
 
-You should do this in your own home directory, *not* within /home/portaldev/api_flask/. 
+You should do this in your own home directory, *not* within /home/portaldev/lzapi_*/. 
 
 `2.` Create a new feature branch **off the dev branch**. For example, let's say our new feature branch is called "`recombination_rates`": 
 
