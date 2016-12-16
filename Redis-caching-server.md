@@ -8,7 +8,9 @@ https://redis.io/download
 
 Straight forward make/make install. Change prefix and install elsewhere with: 
 
+```
 PREFIX=/your/path; make install
+```
 
 ## Running redis
 
