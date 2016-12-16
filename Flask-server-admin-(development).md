@@ -7,10 +7,10 @@ Before restarting the server, send a message to @everyone on the #portaldev Slac
 Run the following: 
 
 ```
-cd /home/portaldev/api_flask/
+cd /home/portaldev/lzapi_dev/
 
 # Activate environment with packages
-source activate ./cenv
+source venv/bin/activate
 
 # Run the server
 ./run_gunicorn_dev.sh
@@ -32,7 +32,7 @@ ps uxf
 
 ## Permissions
 
-In theory, the /home/portaldev/api_flask/ directory has setgid and default ACLs set such that: 
+In theory, the /home/portaldev/lzapi_dev/ directory has setgid and default ACLs set such that: 
 
 * Directories and files are always created with www-portaldev group
 * Directories are always rwx for group www-portaldev
