@@ -14,6 +14,7 @@ For administering the database or REST servers, see:
 * [[Python requirements]]
 * [[Flask server admin (production)]]
 * [[Flask server admin (development)]]
+* [[Redis caching server]]
 
 For building the documentation: 
 
