@@ -11,6 +11,10 @@ cd /home/portaldev/lzapi_dev/
 # Become the correct user
 sudo -u lzapi -s
 
+# Checkout dev and pull to be sure you're on the latest for dev
+git checkout dev
+git pull
+
 # Activate environment with packages
 source venv/bin/activate
 
