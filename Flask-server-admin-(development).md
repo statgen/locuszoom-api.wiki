@@ -4,16 +4,18 @@ Before restarting the server, send a message to @everyone on the #portaldev Slac
 
 ### Starting the server
 
-Run the following: 
-
 ```
+# Run these commands at your shell: 
 cd /home/portaldev/lzapi_dev/
+
+# Become the correct user
+sudo -u lzapi -s
 
 # Activate environment with packages
 source venv/bin/activate
 
 # Run the server
-./run_gunicorn_dev.sh
+nohup bin/run_gunicorn_dev.sh &
 ```
 
 That script starts the server on a different port than the production server (7600) and redirects logs to a different log file as well. 
@@ -23,21 +25,19 @@ That script starts the server on a different port than the production server (76
 Find the running process and kill it.
 
 ```
-# First run this: 
-ps uxf 
+# Run these commands at your shell: 
+cd /home/portaldev/lzapi_dev/
 
-# Look for "/bin/bash ./run_gunicorn_dev.sh"
-# Then kill that PID
+# Become root (allows you to inspect all processes, regardless of who created them)
+sudo -s
+
+# Run script to find all running servers
+bin/find_servers.py
+
+# Kill the PID for the server
+kill <PID>
 ```
 
 ## Permissions
 
-In theory, the /home/portaldev/lzapi_dev/ directory has setgid and default ACLs set such that: 
-
-* Directories and files are always created with www-portaldev group
-* Directories are always rwx for group www-portaldev
-* Files are always rw for group www-portaldev
-
-If you create an executable for some reason, however, you will need to make sure to set it to executable for group, in case someone else needs to run your script: 
-
-`chmod g+x your_script.sh`
+Everything under /home/portaldev/lzapi_dev/ should be owned by lzapi at all times. The server should also always be run as that user (see above.) 
