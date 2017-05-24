@@ -41,6 +41,12 @@ bin/find_servers.py
 # Kill the PID for the server
 kill <PID>
 ```
+Alternatively you can kill the server by port number. The dev server should be running on port 7600. 
+
+```
+cd /home/portaldev/lzapi_dev/
+sudo bin/kill_server.py --port 7600 --kill
+```
 
 ## Permissions
 
