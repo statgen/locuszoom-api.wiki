@@ -51,3 +51,9 @@ sudo bin/kill_server.py --port 7600 --kill
 ## Permissions
 
 Everything under /home/portaldev/lzapi_dev/ should be owned by lzapi at all times. The server should also always be run as that user (see above.) 
+
+You can quickly fix permission issues by doing: 
+
+```
+sudo bash -c 'find /home/portaldev/lzapi_dev -print0 | tee >(xargs -0 chown lzapi) >(xargs -0 chgrp lzapi) 1>/dev/null'
+```
