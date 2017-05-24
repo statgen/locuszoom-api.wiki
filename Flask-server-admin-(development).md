@@ -19,7 +19,7 @@ git pull
 source venv/bin/activate
 
 # Run the server
-nohup bin/run_gunicorn_dev.sh &
+nohup bin/run_gunicorn.py dev &
 ```
 
 That script starts the server on a different port than the production server (7600) and redirects logs to a different log file as well. 
