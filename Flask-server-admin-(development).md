@@ -1,56 +1,25 @@
 ## Running the flask server (development)
 
-Before restarting the server, send a message to @everyone on the #portaldev Slack channel to let us know the server will be restarted. 
+### Starting/stopping the server
 
-### Starting the server
+`sudo service lzdev start`
+`sudo service lzdev stop`
+`sudo service lzdev status`
 
-```
-# Run these commands at your shell: 
-cd /home/portaldev/lzapi_dev/
+The configuration file for upstart is in `/etc/init/lzdev.conf`. 
 
-# Become the correct user
-sudo -u lzapi -s
+### Updates / CI
 
-# Checkout dev and pull to be sure you're on the latest for dev
-git checkout dev
-git pull
+Changes committed or merged into the dev branch on Github will be automatically deployed by Jenkins. The server will pull the new changes, and then restart. 
 
-# Activate environment with packages
-source venv/bin/activate
+If for some reason this does not happen (still in testing), you can click on the project in Jenkins, and then click "Scan Repository Now", and it will detect changes on the branch and deploy. 
 
-# Run the server
-nohup bin/run_gunicorn.py dev &
-```
-
-That script starts the server on a different port than the production server (7600) and redirects logs to a different log file as well. 
-
-### Stopping the server
-
-Find the running process and kill it.
-
-```
-# Run these commands at your shell: 
-cd /home/portaldev/lzapi_dev/
-
-# Become root (allows you to inspect all processes, regardless of who created them)
-sudo -s
-
-# Run script to find all running servers
-bin/find_servers.py
-
-# Kill the PID for the server
-kill <PID>
-```
-Alternatively you can kill the server by port number. The dev server should be running on port 7600. 
-
-```
-cd /home/portaldev/lzapi_dev/
-sudo bin/kill_server.py --port 7600 --kill
-```
+Ask Ryan or Matthew if you need a jenkins login. 
 
 ## Permissions
+The dev server runs in /home/portaldev/lzapi_dev/. 
 
-Everything under /home/portaldev/lzapi_dev/ should be owned by lzapi at all times. The server should also always be run as that user (see above.) 
+Everything under /home/portaldev/lzapi_dev/ should be owned by lzapi at all times. 
 
 You can quickly fix permission issues by doing: 
 
