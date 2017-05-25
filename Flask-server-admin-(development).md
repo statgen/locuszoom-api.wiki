@@ -2,9 +2,11 @@
 
 ### Starting/stopping the server
 
-`sudo service lzdev start`
-`sudo service lzdev stop`
-`sudo service lzdev status`
+```
+sudo service lzdev start
+sudo service lzdev stop
+sudo service lzdev status
+```
 
 The configuration file for upstart is in `/etc/init/lzdev.conf`. 
 
